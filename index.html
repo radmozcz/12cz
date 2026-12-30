@@ -120,6 +120,10 @@ var par=new URLSearchParams(location.search),ref=(document.referrer.match(/^[a-z
 if(par.get('z'))zdroj=par.get('z');else if(ref&&!/(^|\.)12\.cz$/.test(ref))zdroj=ref;else if(par.has('fbclid'))zdroj='facebook.com';
 function pocitej(co){if(ne)return;try{var f=new FormData();f.append('co',co);f.append('z',zdroj);navigator.sendBeacon('https://www.okbistro.cz/12cz/pocitadlo/zapis.php',f)}catch(e){}}
 pocitej('navsteva');
+/* Tři rychlá kliknutí na ceduli EXIT 12 otevřou statistiky ve správě bistra. */
+(function(){var c=document.querySelector('.exit'),n=0,t;c.addEventListener('click',function(){clearTimeout(t);n++;
+if(n>=3){n=0;var u='https://www.okbistro.cz/sprava/?s=stat12';if(!window.open(u,'_blank'))location.href=u;return}
+t=setTimeout(function(){n=0},900)})})();
 document.querySelectorAll('[data-co]').forEach(function(a){a.addEventListener('click',function(){pocitej(a.dataset.co)})});
 </script>
 </body>
