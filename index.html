@@ -111,8 +111,13 @@ rezim();setInterval(rezim,30000);
 <script>
 /* Řádek o zimní pauze sám zmizí 18. 3. 2027 */
 if (new Date() >= new Date(2027, 2, 18)) document.getElementById('pauza').remove();
-/* Počítadlo: jen součty, bez cookies */
-function pocitej(co){try{var f=new FormData();f.append('co',co);navigator.sendBeacon('https://www.okbistro.cz/12cz/pocitadlo/zapis.php',f)}catch(e){}}
+/* Počítadlo: jen součty, bez cookies. 12.cz/?nepocitat vypne počítání v tomhle prohlížeči, ?pocitat ho zase zapne. */
+var ne=false,zdroj='';
+try{if(location.search=='?nepocitat')localStorage.setItem('12-nepocitat','1');if(location.search=='?pocitat')localStorage.removeItem('12-nepocitat');ne=localStorage.getItem('12-nepocitat')=='1'}catch(e){}
+if(/^\?(ne)?pocitat$/.test(location.search)){var vz=document.createElement('p');vz.setAttribute('role','status');vz.textContent=ne?'Hotovo, tohle zařízení se do statistik nepočítá.':'Tohle zařízení se do statistik počítá.';vz.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;margin:0;padding:14px;background:#fff;color:#111;font:700 18px Arial,sans-serif;text-align:center;border-radius:8px;z-index:9';document.body.appendChild(vz)}
+var par=new URLSearchParams(location.search),ref=(document.referrer.match(/^[a-z-]+:\/\/([^\/:?#]+)/i)||[])[1]||'';
+if(par.get('z'))zdroj=par.get('z');else if(ref&&!/(^|\.)12\.cz$/.test(ref))zdroj=ref;else if(par.has('fbclid'))zdroj='facebook.com';
+function pocitej(co){if(ne)return;try{var f=new FormData();f.append('co',co);f.append('z',zdroj);navigator.sendBeacon('https://www.okbistro.cz/12cz/pocitadlo/zapis.php',f)}catch(e){}}
 pocitej('navsteva');
 document.querySelectorAll('[data-co]').forEach(function(a){a.addEventListener('click',function(){pocitej(a.dataset.co)})});
 </script>
