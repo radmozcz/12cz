@@ -42,7 +42,7 @@ label{display:block;font-weight:700;margin-bottom:14px}label input,label textare
 <header><div class="w"><h1>12 NEJ správa</h1><a class="b" href="../" target="_blank" rel="noopener">Otevřít web</a></div></header>
 <div class="demo"><div class="w"><b>Ukázka správy.</b> Čísla jsou vymyšlená a změny vidíte jen v tomto prohlížeči. Ostrá správa bude pod heslem.</div></div>
 <div class="w"><nav id="nav" aria-label="Části správy"></nav><main id="m" style="padding-bottom:60px"></main></div>
-<script src="../data.js"></script>
+<script src="../data.js?v=86818d7b"></script>
 <script>
 {
 const m=document.getElementById('m'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cz=n=>Math.round(n).toLocaleString('cs-CZ');
@@ -69,7 +69,7 @@ function stat(){
  <div class="g4">${dl('Návštěvníci',cz(A),po(proc))}${dl('Doporučení',cz(A*.34),'dal je zhruba každý třetí')}${dl('Nové tipy',cz(A*.031),cz(A*.024)+' schváleno')}${dl('Vrátili se','38 %','byli tu už dřív')}</div>
  <div class="card" style="margin-top:14px"><h2>Návštěvníci ${kr>1?'po týdnech':'po dnech'}</h2><div class="chart" id="ch">${[1,2,3].map(i=>i*st).filter(x=>x<=top).map(x=>`<hr data-l="${cz(x)}" style="bottom:${x/top*100}%">`).join('')}${B.map(b=>`<button type="button" data-tip="${b.l}: ${cz(b.v)}" aria-label="${b.l}: ${cz(b.v)} návštěvníků"><span style="height:${b.v/top*100}%"></span></button>`).join('')}<div id="tip" hidden></div></div><div class="osa"><span>${B[0].l}</span><span>${B.at(-1).l}</span></div>
  <details><summary>Zobrazit jako tabulku</summary><table><tr><th>Období<th class="r">Návštěvníci</tr>${B.map(b=>`<tr><td>${b.l}<td class="r">${cz(b.v)}</tr>`).join('')}</table></details></div>
- <div class="g2">${li('Nejčtenější žebříčky','',[['Pizza, Praha',A*.31],['Příroda, Praha',A*.17],['Kavárna, Praha',A*.13],['Pizza, celá ČR',A*.09]])}
+ <div class="g2">${li('Nejčtenější žebříčky','',[['Pizza, Praha',A*.31],['Příroda, Praha',A*.17],['Kavárna, Praha',A*.13],['Burger, Praha',A*.09]])}
  ${li('Hledali, a nenašli','×',[['svíčková',A*.021],['kurz vaření',A*.014],['masáže',A*.011],['koupání se psem',A*.008]],'Tohle jsou témata na další pondělí.')}
  ${li('Odkud přišli','',[['Google a Seznam',A*.44],['Přímo na 12.cz',A*.29],['Facebook a Instagram',A*.19],['Odkaz z jiného webu',A*.08]])}
  ${li('Kdo dal nejvíc úspěšných tipů','',[['Pepa z Letné',9],['Majka H.',7],['Turista52',4]],'Přezdívky tipařů, kteří se chtějí účastnit soutěže.')}</div>`}
