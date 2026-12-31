@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>12 NEJ – správa</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;900&display=swap">
+<style>
+:root{--ink:#2F4A63;--or:#FFBE86;--ortxt:#AD4F17;--bg:#F6F9FB;--line:#DDE5EC;--soft:#5A6D7F;--btn:#E6EFF6;--bar:#5B87AD}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Figtree,system-ui,sans-serif}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}h1{font-size:30px;font-weight:900}h2{font-size:21px;font-weight:900;margin-bottom:12px}h3{font-size:18px;font-weight:900}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--ortxt);outline-offset:2px}
+.w{max-width:1160px;margin:0 auto;padding:0 18px}
+header{background:#EAF2F8}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+.demo{background:#FFF0E0;padding:10px 0;font-size:15px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:16px 0;scrollbar-width:none}
+.t{flex:none;min-height:46px;padding:0 17px;border:0;border-radius:14px;background:none;font-weight:700}.t[aria-pressed=true]{background:var(--ink);color:#fff}
+.t i{font-style:normal;background:var(--or);color:var(--ink);border-radius:9px;padding:1px 8px;margin-left:7px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:20px}
+.b{min-height:44px;padding:0 16px;border:0;border-radius:13px;font-weight:700;background:var(--btn);text-decoration:none;display:inline-flex;align-items:center}.o{background:var(--or)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.g4,.g2{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dl b{display:block;font-size:34px;line-height:1.15;font-weight:900}.s{color:var(--soft);font-size:15px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:210px;border-bottom:1.5px solid var(--line);margin-top:26px;position:relative}
+.chart button{position:relative;flex:1;height:100%;border:0;background:none;padding:0;display:flex;align-items:flex-end;justify-content:center}.chart button span{display:block;width:100%;max-width:26px;background:var(--bar);border-radius:4px 4px 0 0}.chart button:hover span,.chart button:focus-visible span{background:var(--ink)}
+.chart hr{position:absolute;left:0;right:0;margin:0;border:0;border-top:1px solid var(--line);pointer-events:none;overflow:visible}.chart hr::after{content:attr(data-l);position:absolute;right:0;top:-20px;font-size:13px;color:var(--soft)}
+#tip{position:absolute;top:-22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:5px 10px;font-size:14px;white-space:nowrap;pointer-events:none;z-index:2}
+.osa{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:5px}
+.li{list-style:none}.li li{padding:7px 0}.li div{display:flex;justify-content:space-between;gap:10px;font-weight:700}.li em{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--bar);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px 6px;border-top:1.5px solid var(--line);text-align:left}th{border:0;font-size:14px;color:var(--soft)}td.r,th.r{text-align:right}
+details{margin-top:14px}summary{min-height:32px;cursor:pointer;font-weight:700}
+.tp{margin-bottom:12px}.tp p{margin:6px 0}.st{border-radius:9px;padding:3px 9px;font-size:14px;font-weight:700;background:var(--btn)}.st.w1{background:#FFE4CD}
+input[type=text],select,textarea{width:100%;min-height:50px;border:2px solid #8DA3B7;border-radius:14px;background:#fff;padding:11px 14px}
+label{display:block;font-weight:700;margin-bottom:14px}label input,label textarea{margin-top:6px;font-weight:500}
+.zr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1.5px solid var(--line)}.zr.x{opacity:.62}.zr input[type=text]{min-height:44px;margin-top:5px;padding:7px 12px}
+@media(max-width:800px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.zr{grid-template-columns:28px minmax(0,1fr)}.zr>.row{grid-column:2}.dl b{font-size:27px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>12 NEJ správa</h1><a class="b" href="../" target="_blank" rel="noopener">Otevřít web</a></div></header>
+<div class="demo"><div class="w"><b>Ukázka správy.</b> Čísla jsou vymyšlená a změny vidíte jen v tomto prohlížeči. Ostrá správa bude pod heslem.</div></div>
+<div class="w"><nav id="nav" aria-label="Části správy"></nav><main id="m" style="padding-bottom:60px"></main></div>
+<script src="../data.js"></script>
+<script>
+{
+const m=document.getElementById('m'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cz=n=>Math.round(n).toLocaleString('cs-CZ');
+let tab='stat',dni=30,zk='0-0|Praha',edit=0;
+const VZOR=[
+{id:1,kat:0,jm:'Pizza Za Rohem',mesto:'Praha',proc:'Těsto jako papír a obsluha si pamatuje jméno.',mail:'',muj:false,stav:'nový',ai:'V pořádku'},
+{id:2,kat:0,jm:'Nejlevnější pizza SUPER',mesto:'Praha',proc:'SLEVA 50 % jen tento týden, volejte!!!',mail:'',muj:true,stav:'nový',ai:'Sporné: zní jako reklama'},
+{id:3,kat:3,jm:'Dlouhá mez',mesto:'Praha',proc:'Ne jako ten hrozný park vedle, tady je čisto.',mail:'ano',muj:false,stav:'nový',ai:'Sporné: pomlouvá jiné místo'},
+{id:4,kat:9,jm:'Alfa 5',mesto:'',proc:'Dva dny bez nabíječky.',mail:'',muj:false,stav:'nový',ai:'V pořádku, už je v žebříčku'}];
+const vsechny=()=>{const t=nacti('tipy',[]);return t.some(x=>x.vzor)?t:[...t,...VZOR.map(x=>({...x,vzor:1}))]};
+const novych=()=>vsechny().filter(t=>t.stav==='nový').length;
+// ukázkové návštěvy za 180 dní (vždy stejná řada, pondělí je nejsilnější)
+const dnes=new Date();dnes.setHours(12,0,0,0);
+const N=[...Array(180)].map((_,i)=>{const d=new Date(dnes);d.setDate(d.getDate()-179+i);const v=(60+i*1.9)*(d.getDay()===1?1.7:[0,6].includes(d.getDay())?1.15:1)*(0.86+((i*37)%29)/100);return{d,v:Math.round(v)}});
+const dat=d=>d.getDate()+'. '+(d.getMonth()+1)+'.';
+function stat(){
+ const a=N.slice(-dni),p=N.slice(-2*dni,-dni),sum=x=>x.reduce((s,y)=>s+y.v,0),A=sum(a),P=sum(p),proc=Math.round((A/P-1)*100);
+ const kr=dni===90?7:1,B=[];for(let i=0;i<a.length;i+=kr){const c=a.slice(i,i+kr);B.push({v:sum(c),l:kr>1?dat(c[0].d)+' až '+dat(c.at(-1).d):dat(c[0].d)})}
+ const mx=Math.max(...B.map(b=>b.v)),st=[50,100,200,250,500,1000,2000,2500,5000].find(x=>mx/x<=3.4),top=Math.max(mx,st)*1.06;
+ const dl=(n,v,q)=>`<div class="card dl"><span class="s">${n}</span><b>${v}</b><span class="s">${q}</span></div>`;
+ const po=x=>(x>=0?'▲ o ':'▼ o ')+Math.abs(x)+' % proti předchozím '+dni+' dnům';
+ const li=(t,s,x,pz)=>{const q=Math.max(...x.map(y=>y[1]));return `<div class="card"><h2>${t}</h2>${pz?`<p class="s">${pz}</p>`:''}<ul class="li">${x.map(y=>`<li><div><span>${y[0]}</span><span>${cz(y[1])}${s}</span></div><em style="width:${y[1]/q*100}%"></em></li>`).join('')}</ul></div>`};
+ return `<div class="row sp"><h2 style="margin:0">Statistiky</h2><div class="row">${[7,30,90].map(x=>`<button class="t" data-dni="${x}" aria-pressed="${x===dni}">${x} dní</button>`).join('')}</div></div>
+ <div class="g4">${dl('Návštěvníci',cz(A),po(proc))}${dl('Doporučení',cz(A*.34),'dal je zhruba každý třetí')}${dl('Nové tipy',cz(A*.031),cz(A*.024)+' schváleno')}${dl('Vrátili se','38 %','byli tu už dřív')}</div>
+ <div class="card" style="margin-top:14px"><h2>Návštěvníci ${kr>1?'po týdnech':'po dnech'}</h2><div class="chart" id="ch">${[1,2,3].map(i=>i*st).filter(x=>x<=top).map(x=>`<hr data-l="${cz(x)}" style="bottom:${x/top*100}%">`).join('')}${B.map(b=>`<button type="button" data-tip="${b.l}: ${cz(b.v)}" aria-label="${b.l}: ${cz(b.v)} návštěvníků"><span style="height:${b.v/top*100}%"></span></button>`).join('')}<div id="tip" hidden></div></div><div class="osa"><span>${B[0].l}</span><span>${B.at(-1).l}</span></div>
+ <details><summary>Zobrazit jako tabulku</summary><table><tr><th>Období<th class="r">Návštěvníci</tr>${B.map(b=>`<tr><td>${b.l}<td class="r">${cz(b.v)}</tr>`).join('')}</table></details></div>
+ <div class="g2">${li('Nejčtenější žebříčky','',[['Pizza, Praha',A*.31],['Příroda, Praha',A*.17],['Telefony do 10 000 Kč',A*.13],['Pizza, celá ČR',A*.09]])}
+ ${li('Hledali, a nenašli','×',[['svíčková',A*.021],['robotická sekačka',A*.014],['masáže',A*.011],['koupání se psem',A*.008]],'Tohle jsou témata na další pondělí.')}
+ ${li('Odkud přišli','',[['Google a Seznam',A*.44],['Přímo na 12.cz',A*.29],['Facebook a Instagram',A*.19],['Odkaz z jiného webu',A*.08]])}
+ ${li('Kdo dal nejvíc úspěšných tipů','',[['Pepa z Letné',9],['Majka H.',7],['Turista52',4]],'Přezdívky tipařů, kteří se chtějí účastnit soutěže.')}</div>`}
+function tp(){
+ const t=vsechny(),n=t.filter(x=>x.stav==='nový'),h=t.filter(x=>x.stav!=='nový');
+ const c=x=>`<div class="card tp"><div class="row sp"><h3>${esc(x.jm)}</h3><span class="st ${/^Sporné/.test(x.ai||'')||x.muj?'w1':''}">AI: ${esc(x.ai||'zatím neposoudila')}</span></div><p class="s">${esc(K[x.kat]?.[0]||'')}${x.mesto?', '+esc(x.mesto):''}${x.muj?', <b>podává majitel</b>':''}${x.mail?', chce vědět, jak dopadl':''}</p>${edit===x.id?`<input type="text" id="ev" maxlength="120" aria-label="Věta u tipu" value="${esc(x.proc)}">`:`<p>„${esc(x.proc)}“</p>`}<div class="row" style="margin-top:10px">${x.stav==='nový'?`${edit===x.id?`<button class="b o" data-uloz="${x.id}">Uložit větu</button>`:`<button class="b o" data-stav="schválený" data-id="${x.id}">Schválit</button><button class="b" data-edit="${x.id}">Upravit větu</button><button class="b" data-stav="zamítnutý" data-id="${x.id}">Zamítnout</button>`}`:`<b>${x.stav}</b><button class="b" data-stav="nový" data-id="${x.id}">Vrátit</button>`}</div></div>`;
+ return `<h2>Čekají na tebe (${n.length})</h2>${n.map(c).join('')||'<div class="card">Hotovo, nic nečeká.</div>'}${h.length?`<h2 style="margin-top:26px">Vyřízené</h2>${h.map(c).join('')}`:''}`}
+function zb(){
+ const d=L[zk],u=nacti('zeb',{})[zk]||{},nz=q=>{const[a,r]=q.split('|'),[k,s]=a.split('-');return K[k][1][s]+(r==='cr'?'':', '+r)};
+ return `<h2>Žebříčky</h2><select id="zs" aria-label="Žebříček">${Object.keys(L).map(q=>`<option value="${q}"${q===zk?' selected':''}>${nz(q)}</option>`).join('')}</select><p class="s" style="margin:12px 0">Pořadí tu měnit nejde, to určují lidé. Můžeš upravit větu, označit náš tip nebo místo skrýt, třeba když podnik zavře.</p>
+ <div class="card">${d.rows.map(([n,w],i)=>{const x=u[n]||{},nas=x.nas??d.nas.includes(i);return `<div class="zr ${x.x?'x':''}"><b>${i+1}</b><div><b>${n}</b><input type="text" id="w${i}" maxlength="120" data-w="${n}" aria-label="Věta: ${n}" value="${esc(x.w||w)}"></div><div class="row"><button class="t" data-nas="${n}" data-v="${nas?0:1}" aria-pressed="${nas}">Náš tip</button><button class="b" data-x="${n}">${x.x?'Vrátit na web':'Skrýt'}</button></div></div>`}).join('')}</div>`}
+function tx(){const t={...TEXTY,...nacti('texty',{})},f=(k,n)=>`<label>${n}<input type="text" id="${k}" data-t="${k}" value="${esc(t[k])}"></label>`;
+ return `<h2>Texty na úvodní stránce</h2><p class="s" style="margin-bottom:14px">Měň a dívej se na web ve vedlejším okně, změna se ukáže hned.</p><div class="card">${f('h1a','Slogan, první řádek')}${f('h1b','Slogan, druhý řádek')}${f('lead','Věta pod sloganem')}${f('pon','Pruh s novou dvanáctkou')}<button class="b" id="zpet">Vrátit původní texty</button></div>`}
+const TB={stat:['Statistiky',stat],tipy:['Tipy',tp],zeb:['Žebříčky',zb],texty:['Texty',tx]};
+function draw(){const f=document.activeElement?.id;document.getElementById('nav').innerHTML=Object.entries(TB).map(([k,x])=>`<button class="t" data-tab="${k}" aria-pressed="${k===tab}">${x[0]}${k==='tipy'&&novych()?`<i>${novych()}</i>`:''}</button>`).join('');m.innerHTML=TB[tab][1]();if(f)document.getElementById(f)?.focus()}
+const zmen=(n,o)=>{const z=nacti('zeb',{});z[zk]={...z[zk],[n]:{...z[zk]?.[n],...o}};uloz('zeb',z)};
+const tip=(id,o)=>{uloz('tipy',vsechny().map(t=>t.id==id?{...t,...o}:t));edit=0;draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;draw()}else if(d.dni){dni=+d.dni;draw()}else if(d.stav)tip(d.id,{stav:d.stav});else if(d.edit){edit=+d.edit;draw();document.getElementById('ev').focus()}
+ else if(d.uloz)tip(d.uloz,{proc:document.getElementById('ev').value});else if(d.nas){zmen(d.nas,{nas:d.v==='1'});draw()}else if(d.x){zmen(d.x,{x:!nacti('zeb',{})[zk]?.[d.x]?.x});draw()}else if(b.id==='zpet'){uloz('texty',{});draw()}});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.t)uloz('texty',{...nacti('texty',{}),[d.t]:t.value});else if(d.w)zmen(d.w,{w:t.value})});
+document.addEventListener('change',e=>{if(e.target.id==='zs'){zk=e.target.value;draw()}});
+const hov=e=>{const b=e.target.closest?.('[data-tip]'),t=document.getElementById('tip');if(!t)return;t.hidden=!b;if(b){t.textContent=b.dataset.tip;const w=b.parentNode.clientWidth;t.style.left=Math.min(w-80,Math.max(80,b.offsetLeft+b.offsetWidth/2))+'px'}};
+document.addEventListener('pointerover',hov);document.addEventListener('focusin',hov);
+addEventListener('storage',e=>{if(e.key==='n12_tipy'&&!edit)draw()});
+draw();
+}
+</script>
+<script>
+// náhled se sám obnoví, když se nahraje nová verze
+(()=>{let v;setInterval(async()=>{try{const r=await fetch('/nahled/verze.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=await r.text();if(v&&n!==v&&location.hash!=='#tip')location.reload();else v=v||n}catch{}},10000)})();
+</script>
+</body>
+</html>
