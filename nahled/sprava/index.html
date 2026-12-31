@@ -7,13 +7,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;900&display=swap">
 <style>
-:root{--ink:#2F4A63;--or:#FFBE86;--ortxt:#AD4F17;--bg:#F6F9FB;--line:#DDE5EC;--soft:#5A6D7F;--btn:#E6EFF6;--bar:#5B87AD}
+:root{--ink:#17293F;--or:#FF9A52;--ortxt:#08766A;--bg:#F6F8FA;--line:#E0E6EC;--soft:#586979;--btn:#E4F5F1;--bar:#0B8F80}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Figtree,system-ui,sans-serif}
 h1,h2,h3,p,ol,ul{margin:0;padding:0}h1{font-size:30px;font-weight:900}h2{font-size:21px;font-weight:900;margin-bottom:12px}h3{font-size:18px;font-weight:900}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
 :focus-visible{outline:3px solid var(--ortxt);outline-offset:2px}
 .w{max-width:1160px;margin:0 auto;padding:0 18px}
-header{background:#EAF2F8}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+header{background:#fff;border-bottom:1.5px solid var(--line)}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
 .demo{background:#FFF0E0;padding:10px 0;font-size:15px}
 nav{display:flex;gap:6px;overflow-x:auto;padding:16px 0;scrollbar-width:none}
 .t{flex:none;min-height:46px;padding:0 17px;border:0;border-radius:14px;background:none;font-weight:700}.t[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -51,7 +51,7 @@ const VZOR=[
 {id:1,kat:0,jm:'Pizza Za Rohem',mesto:'Praha',proc:'Těsto jako papír a obsluha si pamatuje jméno.',mail:'',muj:false,stav:'nový',ai:'V pořádku'},
 {id:2,kat:0,jm:'Nejlevnější pizza SUPER',mesto:'Praha',proc:'SLEVA 50 % jen tento týden, volejte!!!',mail:'',muj:true,stav:'nový',ai:'Sporné: zní jako reklama'},
 {id:3,kat:3,jm:'Dlouhá mez',mesto:'Praha',proc:'Ne jako ten hrozný park vedle, tady je čisto.',mail:'ano',muj:false,stav:'nový',ai:'Sporné: pomlouvá jiné místo'},
-{id:4,kat:9,jm:'Alfa 5',mesto:'',proc:'Dva dny bez nabíječky.',mail:'',muj:false,stav:'nový',ai:'V pořádku, už je v žebříčku'}];
+{id:4,kat:1,jm:'Kávový roh',mesto:'Praha',proc:'Káva, kvůli které vstávám dřív.',mail:'',muj:false,stav:'nový',ai:'V pořádku, už je v žebříčku'}];
 const vsechny=()=>{const t=nacti('tipy',[]);return t.some(x=>x.vzor)?t:[...t,...VZOR.map(x=>({...x,vzor:1}))]};
 const novych=()=>vsechny().filter(t=>t.stav==='nový').length;
 // ukázkové návštěvy za 180 dní (vždy stejná řada, pondělí je nejsilnější)
@@ -69,8 +69,8 @@ function stat(){
  <div class="g4">${dl('Návštěvníci',cz(A),po(proc))}${dl('Doporučení',cz(A*.34),'dal je zhruba každý třetí')}${dl('Nové tipy',cz(A*.031),cz(A*.024)+' schváleno')}${dl('Vrátili se','38 %','byli tu už dřív')}</div>
  <div class="card" style="margin-top:14px"><h2>Návštěvníci ${kr>1?'po týdnech':'po dnech'}</h2><div class="chart" id="ch">${[1,2,3].map(i=>i*st).filter(x=>x<=top).map(x=>`<hr data-l="${cz(x)}" style="bottom:${x/top*100}%">`).join('')}${B.map(b=>`<button type="button" data-tip="${b.l}: ${cz(b.v)}" aria-label="${b.l}: ${cz(b.v)} návštěvníků"><span style="height:${b.v/top*100}%"></span></button>`).join('')}<div id="tip" hidden></div></div><div class="osa"><span>${B[0].l}</span><span>${B.at(-1).l}</span></div>
  <details><summary>Zobrazit jako tabulku</summary><table><tr><th>Období<th class="r">Návštěvníci</tr>${B.map(b=>`<tr><td>${b.l}<td class="r">${cz(b.v)}</tr>`).join('')}</table></details></div>
- <div class="g2">${li('Nejčtenější žebříčky','',[['Pizza, Praha',A*.31],['Příroda, Praha',A*.17],['Telefony do 10 000 Kč',A*.13],['Pizza, celá ČR',A*.09]])}
- ${li('Hledali, a nenašli','×',[['svíčková',A*.021],['robotická sekačka',A*.014],['masáže',A*.011],['koupání se psem',A*.008]],'Tohle jsou témata na další pondělí.')}
+ <div class="g2">${li('Nejčtenější žebříčky','',[['Pizza, Praha',A*.31],['Příroda, Praha',A*.17],['Kavárna, Praha',A*.13],['Pizza, celá ČR',A*.09]])}
+ ${li('Hledali, a nenašli','×',[['svíčková',A*.021],['kurz vaření',A*.014],['masáže',A*.011],['koupání se psem',A*.008]],'Tohle jsou témata na další pondělí.')}
  ${li('Odkud přišli','',[['Google a Seznam',A*.44],['Přímo na 12.cz',A*.29],['Facebook a Instagram',A*.19],['Odkaz z jiného webu',A*.08]])}
  ${li('Kdo dal nejvíc úspěšných tipů','',[['Pepa z Letné',9],['Majka H.',7],['Turista52',4]],'Přezdívky tipařů, kteří se chtějí účastnit soutěže.')}</div>`}
 function tp(){
