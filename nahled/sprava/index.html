@@ -42,7 +42,7 @@ label{display:block;font-weight:700;margin-bottom:14px}label input,label textare
 <header><div class="w"><h1>12 NEJ správa</h1><a class="b" href="../" target="_blank" rel="noopener">Otevřít web</a></div></header>
 <div class="demo"><div class="w"><b>Ukázka správy.</b> Čísla jsou vymyšlená a změny vidíte jen v tomto prohlížeči. Ostrá správa bude pod heslem.</div></div>
 <div class="w"><nav id="nav" aria-label="Části správy"></nav><main id="m" style="padding-bottom:60px"></main></div>
-<script src="../data.js?v=fdd2ef6d"></script>
+<script src="../data.js?v=70b1f78d"></script>
 <script>
 {
 const m=document.getElementById('m'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cz=n=>Math.round(n).toLocaleString('cs-CZ');
@@ -75,7 +75,7 @@ function stat(){
  ${li('Kdo dal nejvíc úspěšných tipů','',[['Pepa z Letné',9],['Majka H.',7],['Turista52',4]],'Přezdívky tipařů, kteří se chtějí účastnit soutěže.')}</div>`}
 function tp(){
  const t=vsechny(),n=t.filter(x=>x.stav==='nový'),h=t.filter(x=>x.stav!=='nový');
- const c=x=>`<div class="card tp"><div class="row sp"><h3>${esc(x.jm)}</h3><span class="st ${/^Sporné/.test(x.ai||'')||x.muj?'w1':''}">AI: ${esc(x.ai||'zatím neposoudila')}</span></div><p class="s">${esc(K[x.kat]?.[0]||'')}${x.mesto?', '+esc(x.mesto):''}${x.muj?', <b>podává majitel</b>':''}${x.mail?', chce vědět, jak dopadl':''}</p>${edit===x.id?`<input type="text" id="ev" maxlength="120" aria-label="Věta u tipu" value="${esc(x.proc)}">`:`<p>„${esc(x.proc)}“</p>`}<div class="row" style="margin-top:10px">${x.stav==='nový'?`${edit===x.id?`<button class="b o" data-uloz="${x.id}">Uložit větu</button>`:`<button class="b o" data-stav="schválený" data-id="${x.id}">Schválit</button><button class="b" data-edit="${x.id}">Upravit větu</button><button class="b" data-stav="zamítnutý" data-id="${x.id}">Zamítnout</button>`}`:`<b>${x.stav}</b><button class="b" data-stav="nový" data-id="${x.id}">Vrátit</button>`}</div></div>`;
+ const c=x=>`<div class="card tp"><div class="row sp"><h3>${esc(x.jm)}</h3><span class="st ${/^Sporné/.test(x.ai||'')||x.muj?'w1':''}">AI: ${esc(x.ai||'zatím neposoudila')}</span></div><p class="s">${esc(x.pod||K[x.kat]?.[0]||'')}${x.mesto?', '+esc(x.mesto):''}${x.muj?', <b>podává majitel</b>':''}${x.mail?', chce vědět, jak dopadl':''}</p>${x.f?`<img src="${esc(x.f)}" alt="Fotka od majitele" style="width:180px;border-radius:12px;display:block;margin:8px 0">`:''}${x.web?`<p class="s">${esc(x.web)}</p>`:''}${edit===x.id?`<input type="text" id="ev" maxlength="120" aria-label="Věta u tipu" value="${esc(x.proc)}">`:`<p>„${esc(x.proc)}“</p>`}<div class="row" style="margin-top:10px">${x.stav==='nový'?`${edit===x.id?`<button class="b o" data-uloz="${x.id}">Uložit větu</button>`:`<button class="b o" data-stav="schválený" data-id="${x.id}">Schválit</button><button class="b" data-edit="${x.id}">Upravit větu</button><button class="b" data-stav="zamítnutý" data-id="${x.id}">Zamítnout</button>`}`:`<b>${x.stav}</b><button class="b" data-stav="nový" data-id="${x.id}">Vrátit</button>`}</div></div>`;
  return `<h2>Čekají na tebe (${n.length})</h2>${n.map(c).join('')||'<div class="card">Hotovo, nic nečeká.</div>'}${h.length?`<h2 style="margin-top:26px">Vyřízené</h2>${h.map(c).join('')}`:''}`}
 function zb(){
  const d=L[zk],u=nacti('zeb',{})[zk]||{},nz=q=>{const[a,r]=q.split('|'),[k,s]=a.split('-');return K[k][1][s]+(r==='cr'?'':', '+r)};
