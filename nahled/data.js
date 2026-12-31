@@ -31,6 +31,6 @@ const L={
 // řádek = [název, proč, kde]
 const uloz=(k,v)=>{try{localStorage.setItem('n12_'+k,JSON.stringify(v))}catch{}};
 const nacti=(k,v)=>{try{return JSON.parse(localStorage.getItem('n12_'+k))??v}catch{return v}};
-const TEXTY={h1a:'Co je NEJ,',h1b:'víte vy.',lead:'Kam zajít, co zažít a na koho se spolehnout.',pon:'Nová dvanáctka každé pondělí ve 12:00'};
+const TEXTY={h1a:'Co je NEJ,',h1b:'víte vy.',lead:'Kam zajít, co zažít a na koho se spolehnout.',pon:'Nová dvanáctka každé pondělí ve 12:00',vyzva:'Pomozte nám i ostatním. Přidejte své 3 tipy.',vyzva2:'Stačí název a jedna věta proč. Bez registrace.'};
 // která podkategorie zastupuje kategorii na úvodu
 const HL=[0,0,0,0,1,0,0,2,2,0,3,0];

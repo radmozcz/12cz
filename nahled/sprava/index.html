@@ -42,7 +42,7 @@ label{display:block;font-weight:700;margin-bottom:14px}label input,label textare
 <header><div class="w"><h1>12 NEJ správa</h1><a class="b" href="../" target="_blank" rel="noopener">Otevřít web</a></div></header>
 <div class="demo"><div class="w"><b>Ukázka správy.</b> Čísla jsou vymyšlená a změny vidíte jen v tomto prohlížeči. Ostrá správa bude pod heslem.</div></div>
 <div class="w"><nav id="nav" aria-label="Části správy"></nav><main id="m" style="padding-bottom:60px"></main></div>
-<script src="../data.js?v=86818d7b"></script>
+<script src="../data.js?v=fdd2ef6d"></script>
 <script>
 {
 const m=document.getElementById('m'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cz=n=>Math.round(n).toLocaleString('cs-CZ');
@@ -82,7 +82,7 @@ function zb(){
  return `<h2>Žebříčky</h2><select id="zs" aria-label="Žebříček">${Object.keys(L).map(q=>`<option value="${q}"${q===zk?' selected':''}>${nz(q)}</option>`).join('')}</select><p class="s" style="margin:12px 0">Pořadí tu měnit nejde, to určují lidé. Můžeš upravit větu, označit náš tip nebo místo skrýt, třeba když podnik zavře.</p>
  <div class="card">${d.rows.map(([n,w],i)=>{const x=u[n]||{},nas=x.nas??d.nas.includes(i);return `<div class="zr ${x.x?'x':''}"><b>${i+1}</b><div><b>${n}</b><input type="text" id="w${i}" maxlength="120" data-w="${n}" aria-label="Věta: ${n}" value="${esc(x.w||w)}"></div><div class="row"><button class="t" data-nas="${n}" data-v="${nas?0:1}" aria-pressed="${nas}">Náš tip</button><button class="b" data-x="${n}">${x.x?'Vrátit na web':'Skrýt'}</button></div></div>`}).join('')}</div>`}
 function tx(){const t={...TEXTY,...nacti('texty',{})},f=(k,n)=>`<label>${n}<input type="text" id="${k}" data-t="${k}" value="${esc(t[k])}"></label>`;
- return `<h2>Texty na úvodní stránce</h2><p class="s" style="margin-bottom:14px">Měň a dívej se na web ve vedlejším okně, změna se ukáže hned.</p><div class="card">${f('h1a','Slogan, první řádek')}${f('h1b','Slogan, druhý řádek')}${f('lead','Věta pod sloganem')}${f('pon','Pruh s novou dvanáctkou')}<button class="b" id="zpet">Vrátit původní texty</button></div>`}
+ return `<h2>Texty na úvodní stránce</h2><p class="s" style="margin-bottom:14px">Měň a dívej se na web ve vedlejším okně, změna se ukáže hned.</p><div class="card">${f('h1a','Slogan, první řádek')}${f('h1b','Slogan, druhý řádek')}${f('lead','Věta pod sloganem')}${f('pon','Pruh s novou dvanáctkou')}${f('vyzva','Výzva k tipům')}${f('vyzva2','Malý text pod výzvou')}<button class="b" id="zpet">Vrátit původní texty</button></div>`}
 const TB={stat:['Statistiky',stat],tipy:['Tipy',tp],zeb:['Žebříčky',zb],texty:['Texty',tx]};
 function draw(){const f=document.activeElement?.id;document.getElementById('nav').innerHTML=Object.entries(TB).map(([k,x])=>`<button class="t" data-tab="${k}" aria-pressed="${k===tab}">${x[0]}${k==='tipy'&&novych()?`<i>${novych()}</i>`:''}</button>`).join('');m.innerHTML=TB[tab][1]();if(f)document.getElementById(f)?.focus()}
 const zmen=(n,o)=>{const z=nacti('zeb',{});z[zk]={...z[zk],[n]:{...z[zk]?.[n],...o}};uloz('zeb',z)};
